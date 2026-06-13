@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUKHARA COMPLIMENT — Buyurtma</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --fire: #E8550A;
+    --fire2: #FF8C00;
+    --dark: #0D0A08;
+    --dark2: #1A1208;
+    --dark3: #231A0E;
+    --card: #1C1208;
+    --text: #F5E8D0;
+    --muted: #A08060;
+    --gold: #C8960A;
+    --gold2: #FFD700;
+    --border: rgba(200,150,10,0.25);
+    --red: #CC2200;
+  }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+  }
+  /* HEADER */
+  header {
+    background: linear-gradient(180deg, #000 0%, var(--dark2) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo-badge {
+    width: 44px; height: 44px;
+    background: radial-gradient(circle, #3A2000, #1A0A00);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; color: var(--gold2);
+    letter-spacing: 0.5px; text-align: center; line-height: 1.1;
+  }
+  .logo-text h1 { font-size: 15px; font-weight: 800; color: var(--gold2); letter-spacing: 1px; }
+  .logo-text p { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+  .table-badge {
+    background: var(--fire);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  /* TABLE SELECT */
+  .table-select {
+    background: var(--dark2);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .table-select label { font-size: 13px; color: var(--muted); }
+  .table-select select {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+  }
+  .table-select select:focus { border-color: var(--gold); }
+  /* HERO BANNER */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #000 0%, #1A0800 50%, #000 100%);
+    padding: 40px 20px 30px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232,85,10,0.15) 0%, transparent 70%);
+  }
+  .hero-sparks {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, rgba(255,200,50,0.6), transparent),
+      radial-gradient(1px 1px at 75% 15%, rgba(255,140,0,0.5), transparent),
+      radial-gradient(1px 1px at 35% 70%, rgba(255,200,50,0.4), transparent),
+      radial-gradient(1px 1px at 85% 55%, rgba(255,140,0,0.6), transparent),
+      radial-gradient(1px 1px at 55% 30%, rgba(255,220,80,0.5), transparent),
+      radial-gradient(2px 2px at 25% 45%, rgba(255,140,0,0.3), transparent),
+      radial-gradient(1px 1px at 65% 80%, rgba(255,200,50,0.4), transparent);
+  }
+  .hero h2 {
+    font-size: 28px; font-weight: 900; color: var(--gold2);
+    letter-spacing: 2px; position: relative;
+    text-shadow: 0 0 30px rgba(255,140,0,0.4);
+  }
+  .hero p { font-size: 13px; color: var(--muted); margin-top: 6px; position: relative; }
+  /* CATEGORIES */
+  .categories {
+    display: flex; gap: 8px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--dark2);
+    border-bottom: 1px solid var(--border);
+  }
+  .categories::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .cat-btn:hover, .cat-btn.active {
+    background: var(--fire);
+    border-color: var(--fire);
+    color: white;
+  }
+  /* MENU GRID */
+  .menu-section { padding: 20px; }
+  .section-title {
+    font-size: 13px; color: var(--gold);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after {
+    content: ''; flex: 1;
+    height: 1px; background: var(--border);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .menu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .menu-card:hover {
+    border-color: var(--fire);
+    transform: translateY(-2px);
+  }
+  .menu-card.in-cart { border-color: var(--gold); }
+  .food-img {
+    width: 100%; height: 130px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #2A1500, #1A0A00);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px;
+    position: relative;
+  }
+  .food-img .fire-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 30px;
+    background: linear-gradient(0deg, rgba(232,85,10,0.4), transparent);
+  }
+  .card-body { padding: 10px 12px; }
+  .card-body h3 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .card-body p { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .price { font-size: 14px; font-weight: 800; color: var(--gold2); }
+  .add-btn {
+    background: var(--fire);
+    border: none;
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .add-btn:hover { background: var(--fire2); }
+  /* CART */
+  .cart-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.95) 100%);
+    padding: 10px 20px 20px;
+    z-index: 200;
+    display: none;
+  }
+  .cart-bar.visible { display: block; }
+  .cart-btn {
+    width: 100%;
+    background: linear-gradient(90deg, var(--fire), var(--fire2));
+    border: none;
+    color: white;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 15px; font-weight: 800;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    letter-spacing: 0.5px;
+  }
+  .cart-btn:active { opacity: 0.9; }
+  .cart-count {
+    background: rgba(0,0,0,0.3);
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  /* CART MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 300; display: none;
+    align-items: flex-end;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--dark2);
+    border-top: 2px solid var(--gold);
+    border-radius: 20px 20px 0 0;
+    width: 100%; max-height: 80vh;
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+  }
+  .modal h3 {
+    font-size: 17px; font-weight: 800; color: var(--gold2);
+    margin-bottom: 16px; letter-spacing: 1px;
+  }
+  .cart-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .cart-item-emoji { font-size: 28px; }
+  .cart-item-info { flex: 1; }
+  .cart-item-info h4 { font-size: 13px; font-weight: 700; }
+  .cart-item-info span { font-size: 12px; color: var(--muted); }
+  .qty-controls {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .qty-btn {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 28px; height: 28px;
+    border-radius: 50%; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .qty-num { font-size: 14px; font-weight: 700; min-width: 20px; text-align: center; }
+  .cart-total {
+    margin-top: 16px; padding-top: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cart-total span:first-child { font-size: 14px; color: var(--muted); }
+  .cart-total span:last-child { font-size: 20px; font-weight: 800; color: var(--gold2); }
+  .note-input {
+    width: 100%; background: var(--dark3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 10px; margin-top: 14px;
+    font-size: 13px; resize: none;
+    outline: none;
+  }
+  .note-input:focus { border-color: var(--gold); }
+  .order-btn {
+    width: 100%;
+    background: linear-gradient(90deg, var(--fire), var(--fire2));
+    border: none; color: white;
+    padding: 16px;
+    border-radius: 12px; margin-top: 14px;
+    font-size: 15px; font-weight: 800; cursor: pointer;
+    letter-spacing: 0.5px;
+  }
+  .order-btn:active { opacity: 0.9; }
+  .success-msg {
+    display: none;
+    background: rgba(20,100,30,0.3);
+    border: 1px solid rgba(50,200,80,0.4);
+    border-radius: 12px;
+    padding: 20px; text-align: center;
+    margin-top: 14px;
+  }
+  .success-msg h4 { font-size: 18px; color: #4CDB80; font-weight: 800; }
+  .success-msg p { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .close-modal {
+    position: absolute; right: 20px; top: 20px;
+    background: none; border: none; color: var(--muted);
+    font-size: 22px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-badge">BBQ<br>BC</div>
+    <div class="logo-text">
+      <h1>BUKHARA COMPLIMENT</h1>
+      <p>Premium Burger & Grill</p>
+    </div>
+  </div>
+  <div class="table-badge" id="tableLabel">Stol tanlang</div>
+</header>
+
+<div class="table-select">
+  <label>Stolni tanlang:</label>
+  <select id="tableSelect" onchange="selectTable(this.value)">
+    <option value="">-- Stol --</option>
+    <option value="1">Stol 1</option>
+    <option value="2">Stol 2</option>
+    <option value="3">Stol 3</option>
+    <option value="4">Stol 4</option>
+    <option value="5">Stol 5</option>
+    <option value="6">Stol 6</option>
+    <option value="7">Stol 7</option>
+    <option value="8">Stol 8</option>
+    <option value="9">VIP 1</option>
+    <option value="10">VIP 2</option>
+  </select>
+  <a href="waiter.html" style="margin-left:auto; font-size:12px; color:var(--muted); text-decoration:none;">→ Ofitsiant paneli</a>
+</div>
+
+<div class="hero">
+  <div class="hero-sparks"></div>
+  <h2>🔥 MENYU</h2>
+  <p>Yangi, issiq, mazali — sizning buyurtmangiz</p>
+</div>
+
+<div class="categories">
+  <button class="cat-btn active" onclick="filterCat('all', this)">Hammasi</button>
+  <button class="cat-btn" onclick="filterCat('burger', this)">🍔 Burgerlar</button>
+  <button class="cat-btn" onclick="filterCat('grill', this)">🥩 Grill</button>
+  <button class="cat-btn" onclick="filterCat('side', this)">🍟 Garnir</button>
+  <button class="cat-btn" onclick="filterCat('salad', this)">🥗 Salad</button>
+  <button class="cat-btn" onclick="filterCat('soup', this)">🍲 Sho'rva</button>
+  <button class="cat-btn" onclick="filterCat('drink', this)">🥤 Ichimlik</button>
+  <button class="cat-btn" onclick="filterCat('dessert', this)">🍰 Desert</button>
+</div>
+
+<div class="menu-section" id="menuSection"></div>
+
+<div class="cart-bar" id="cartBar">
+  <button class="cart-btn" onclick="openCart()">
+    <span>🛒 Savatcha</span>
+    <span class="cart-count" id="cartCount">0 ta | 0 so'm</span>
+  </button>
+</div>
+
+<div class="modal-overlay" id="cartModal">
+  <div class="modal" style="position:relative;">
+    <button class="close-modal" onclick="closeCart()">✕</button>
+    <div class="modal-handle"></div>
+    <h3>🛒 Buyurtmangiz</h3>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <span>Jami:</span>
+      <span id="cartTotal">0 so'm</span>
+    </div>
+    <textarea class="note-input" id="noteInput" rows="2" placeholder="Izoh (ixtiyoriy): allergiya, o'zgarishlar..."></textarea>
+    <button class="order-btn" onclick="placeOrder()">✅ BUYURTMA BERISH</button>
+    <div class="success-msg" id="successMsg">
+      <h4>🎉 Buyurtma qabul qilindi!</h4>
+      <p>Ofitsiantimiz tez orada keladi. Raqamingiz: <strong id="orderNum"></strong></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const MENU = [
+  { id:1, cat:'burger', name:'BBQ Smash Burger', desc:'Ikki patty, cheddar, bacon, BBQ sous', price:45000, emoji:'🍔', spicy:false },
+  { id:2, cat:'burger', name:'Bukhara Classic', desc:'Mol go\'shti, ketchup, limon, salat', price:38000, emoji:'🍔', spicy:false },
+  { id:3, cat:'burger', name:'Volcano Burger', desc:'Achchiq sous, jalapeño, double patty', price:52000, emoji:'🌋', spicy:true },
+  { id:4, cat:'burger', name:'Chicken Crispy', desc:'Qovurilgan tovuq, ranch, qalampir', price:35000, emoji:'🍗', spicy:false },
+  { id:5, cat:'burger', name:'Mushroom Swiss', desc:'Qo\'ziqorin, swiss pishloq, truffle mayo', price:42000, emoji:'🍄', spicy:false },
+  { id:6, cat:'grill', name:'T-Bone Steak', desc:'300g, grill aralash, barcha garnirlar', price:120000, emoji:'🥩', spicy:false },
+  { id:7, cat:'grill', name:'Lamb Chops', desc:'Qo\'zi qovurg\'a, zira, lomon', price:95000, emoji:'🍖', spicy:false },
+  { id:8, cat:'grill', name:'Mixed Grill', desc:'3 turdagi go\'sht, salat, non', price:110000, emoji:'🔥', spicy:false },
+  { id:9, cat:'side', name:'Krispy Kartoshka', desc:'Maxsus zira va tuz bilan', price:18000, emoji:'🍟', spicy:false },
+  { id:10, cat:'side', name:'Onion Rings', desc:'Pishloqli sous bilan', price:15000, emoji:'🧅', spicy:false },
+  { id:11, cat:'side', name:'Mozzarella Sticks', desc:'6 dona, pomidor sous', price:22000, emoji:'🧀', spicy:false },
+  { id:12, cat:'salad', name:'Caesar Salad', desc:'Romein, parmesan, crouton', price:28000, emoji:'🥗', spicy:false },
+  { id:13, cat:'salad', name:'Toshkent Salati', desc:'Uy usulida, yangi sabzavot', price:20000, emoji:'🥗', spicy:false },
+  { id:14, cat:'soup', name:'Lagmon', desc:'Qo\'l qorilgan, mol go\'shtli', price:25000, emoji:'🍜', spicy:false },
+  { id:15, cat:'soup', name:'Mastava', desc:'Guruchli, an\'anaviy', price:20000, emoji:'🍲', spicy:false },
+  { id:16, cat:'drink', name:'Limonad (1L)', desc:'Muzqaymoq, limon, nana', price:22000, emoji:'🍋', spicy:false },
+  { id:17, cat:'drink', name:'Meva Soki', desc:'Toza siqilgan, mavsumiy', price:18000, emoji:'🥤', spicy:false },
+  { id:18, cat:'drink', name:'Choy (Choynak)', desc:'Ko\'k choy yoki qora choy', price:12000, emoji:'🍵', spicy:false },
+  { id:19, cat:'dessert', name:'Cheesecake', desc:'Malina sous bilan', price:28000, emoji:'🍰', spicy:false },
+  { id:20, cat:'dessert', name:'Boqlajon Halva', desc:'An\'anaviy retsept', price:15000, emoji:'🍮', spicy:false },
+];
+
+let cart = {};
+let currentCat = 'all';
+let selectedTable = '';
+
+function selectTable(val) {
+  selectedTable = val;
+  document.getElementById('tableLabel').textContent = val ? `Stol ${val}` : 'Stol tanlang';
+}
+
+function filterCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu();
+}
+
+function renderMenu() {
+  const items = currentCat === 'all' ? MENU : MENU.filter(m => m.cat === currentCat);
+  const sec = document.getElementById('menuSection');
+  const catNames = {all:'Barcha taomlar',burger:'Burgerlar',grill:'Grill',side:'Garnirlar',salad:'Salatlar',soup:'Sho\'rvalar',drink:'Ichimliklar',dessert:'Desertlar'};
+  sec.innerHTML = `
+    <div class="section-title">${catNames[currentCat]||''}</div>
+    <div class="menu-grid">
+      ${items.map(item => `
+        <div class="menu-card ${cart[item.id] ? 'in-cart' : ''}" id="card${item.id}">
+          <div class="food-img">
+            <span style="font-size:52px">${item.emoji}</span>
+            ${item.spicy ? '<span style="position:absolute;top:8px;right:8px;font-size:14px">🌶️</span>' : ''}
+            <div class="fire-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="card-footer">
+              <span class="price">${item.price.toLocaleString()} so'm</span>
+              <button class="add-btn" onclick="addToCart(${item.id})">
+                ${cart[item.id] ? '✓' : '+'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function addToCart(id) {
+  if (!selectedTable) {
+    alert('Iltimos avval stol tanlang!');
+    return;
+  }
+  const item = MENU.find(m => m.id === id);
+  if (cart[id]) cart[id].qty++;
+  else cart[id] = { ...item, qty: 1 };
+  updateCartBar();
+  renderMenu();
+}
+
+function updateCartBar() {
+  const total = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+  const count = Object.values(cart).reduce((s, i) => s + i.qty, 0);
+  const bar = document.getElementById('cartBar');
+  document.getElementById('cartCount').textContent = `${count} ta | ${total.toLocaleString()} so'm`;
+  bar.classList.toggle('visible', count > 0);
+}
+
+function openCart() {
+  renderCartItems();
+  document.getElementById('cartModal').classList.add('open');
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+function renderCartItems() {
+  const items = Object.values(cart);
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartItems').innerHTML = items.map(item => `
+    <div class="cart-item">
+      <span class="cart-item-emoji">${item.emoji}</span>
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <span>${(item.price * item.qty).toLocaleString()} so'm</span>
+      </div>
+      <div class="qty-controls">
+        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join('') || '<p style="color:var(--muted);text-align:center;padding:20px">Savatcha bo\'sh</p>';
+  document.getElementById('cartTotal').textContent = total.toLocaleString() + ' so\'m';
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateCartBar();
+  renderCartItems();
+  renderMenu();
+}
+
+function placeOrder() {
+  const items = Object.values(cart);
+  if (!items.length) return;
+  if (!selectedTable) { alert('Stol tanlang!'); return; }
+  const note = document.getElementById('noteInput').value;
+  const orderNum = Math.floor(Math.random() * 9000) + 1000;
+  const order = {
+    id: orderNum,
+    table: selectedTable,
+    items: items,
+    note: note,
+    status: 'new',
+    time: new Date().toLocaleTimeString('uz-UZ')
+  };
+  const orders = JSON.parse(localStorage.getItem('cafe_orders') || '[]');
+  orders.push(order);
+  localStorage.setItem('cafe_orders', JSON.stringify(orders));
+  document.getElementById('orderNum').textContent = '#' + orderNum;
+  document.getElementById('successMsg').style.display = 'block';
+  document.querySelector('.order-btn').style.display = 'none';
+  cart = {};
+  updateCartBar();
+  setTimeout(() => {
+    closeCart();
+    document.getElementById('successMsg').style.display = 'none';
+    document.querySelector('.order-btn').style.display = 'block';
+    document.getElementById('noteInput').value = '';
+    renderMenu();
+  }, 4000);
+}
+
+renderMenu();
+</script>
+</body>
+</html>
